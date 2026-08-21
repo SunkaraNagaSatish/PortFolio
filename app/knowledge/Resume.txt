@@ -1,0 +1,194 @@
+SUNKARA NAGASATISH
+FULL STACK DEVELOPER
+Machilipatnam, India | 
+nagsatish7893@gmail.com | 7893605524
+LinkedIn Profile | 
+Portfolio
+PROFESSIONAL SUMMARY
+Full Stack Developer with 4 years of experience, including 1 year specializing in Generative AI integrations,
+scalable web applications, and end-to-end system architecture. Built enterprise-grade applications for global
+clients including Motherson Group, integrating AI voice interfaces (ElevenLabs, Azure Speech SDK), Okta
+SSO authentication, and real-time data management using RTK Query. Currently architecting an AI-powered
+learning platform with real-time avatar, voice interaction, RAG-based knowledge retrieval, and LLM
+orchestration.
+Proficient in fine-tuning LLMs, building RAG systems with vector databases (ChromaDB) and PostgreSQL, and
+developing full-stack solutions with React.js, Next.js, FastAPI, and WebSocket streaming. Experienced in
+prompt engineering, LLM orchestration, and containerization using Docker. Familiar with Nginx, load
+balancing, and Azure cloud deployments.
+Delivered measurable business impact including 40% improvement in SEO rankings, 50% reduction in form
+creation time, and 35% increase in user engagement across multiple projects. Successfully implemented
+CI/CD pipelines for automated deployments on Azure cloud, ensuring high availability and scalable
+application performance. Strong foundation in Agile/Scrum methodologies with proven ability to deliver
+complex projects on time while maintaining code quality and performance standards.
+TECHNICAL SKILLS
+Frontend: HTML, CSS, JavaScript, React.js, Next.js, TypeScript, Tailwind CSS, Material UI, Ant Design
+Backend: FastAPI, Python, REST APIs, WebSockets, API Gateway
+State Management: Redux, Context API, Redux Saga, RTK Query (TanStack Query)
+AI & Voice Integration: ElevenLabs WebSocket API, Microsoft Azure Cognitive Services (Speech-to-Text)
+Gen AI & LLM: RAG (Retrieval-Augmented Generation), LLM Integration, Prompt Engineering, Fine-Tuning
+LLMs, Gemini Live API, OpenAI API, LLM Orchestration, Context Building
+Databases: PostgreSQL, ChromaDB (Vector Database), SQL
+Cloud & Deployment: Azure Static Web Apps, Azure DevOps, CI/CD Pipelines
+DevOps & Infrastructure: Docker, Nginx, Load Balancer
+Authentication & Tools: Okta SSO (PKCE OAuth2), Git, GitHub, Jira, Mirage.js
+Testing: Jest, React Testing Library
+UI/UX Design: Figma
+Tools & Technologies: Agile/Scrum, API Integration
+Expertise: Web Services (REST), Responsive Web Design
+PROFESSIONAL EXPERIENCE
+Software Engineer at iQode Digital Solutions Pvt Ltd, Hyderabad | October 2025 – Present
+Software Developer at Syntec Solutions, Hyderabad | September 2025 – October 2025
+Software Developer at Captelex Software Technologies Pvt Ltd, Bangalore | July 2022 – July 2025
+Software Engineer Intern at Captelex Software Technologies Pvt Ltd January 2022 – June 2022
+EDUCATION
+S.V Degree college
+Bachelor of Computer Science | June 2019 - August 2022
+Specialization: Computer Science
+PROFESSIONAL WORK EXPERIENCE
+iQode Digital Solutions — Client: Motherson Group
+Frontend Developer (React.js, JavaScript) | November 2025 – Present
+Project: TalentAI – AI-Powered Recruitment Platform
+Role: Frontend Developer
+Overview: Developed the frontend of an AI-powered recruitment platform for Motherson Technology
+Services, enabling HR teams to auto-generate job descriptions, screen and rank CVs, and conduct real
+time AI-driven video interviews with voice interaction and automated candidate evaluation.
+Key Technologies:
+Frontend: React.js (v18), JavaScript, TypeScript, Ant Design, Tailwind CSS
+AI & Voice: ElevenLabs WebSocket API, Microsoft Azure Cognitive Services (Speech-to-Text)
+State Management: React Context API
+Authentication: Okta SSO (PKCE OAuth2)
+Testing & Deployment: ESLint, Vite, CI/CD
+Key Responsibilities:
+Integrated ElevenLabs WebSocket API and Azure Speech SDK for real-time AI voice interviews with
+multi-language support (English, Hindi, Japanese), enabling seamless natural language conversations
+between candidates and AI interviewer
+Implemented barge-in/interrupt system allowing candidates to interject and speak over the AI mid
+sentence, creating a more natural and human-like interview experience
+Developed CV Ranker module with bulk resume upload functionality, AI-powered skill extraction,
+automated candidate shortlisting, and Excel export capabilities for HR teams
+Designed and developed comprehensive HR dashboard for scheduling interviews, sending
+automated invites, tracking candidate progress, and reviewing detailed interview results with AI
+generated feedback
+Implemented Role-Based Access Control (RBAC) to support multiple organizations/companies with
+granular permissions for admins, HR managers, and recruiters
+Built costing dashboard providing real-time visibility into API usage, AI token consumption, and per
+company billing metrics for efficient cost management
+iQode Digital Solutions — Client: Motherson Group
+Frontend Developer (React.js, TypeScript) | October 2025 – Present
+Project: KIP Bot – AI-Powered IP Assistant
+Role: Frontend Developer
+Overview: Developed the full frontend of an enterprise AI-powered chatbot for Motherson Group's
+Intellectual Property team, enabling patent search, IP process guidance, and admin management of
+training data and patent databases.
+Key Technologies:
+Frontend: React.js (v19), TypeScript, Ant Design, Tailwind CSS
+State Management: Redux Toolkit, RTK Query
+Authentication: Okta SSO (PKCE OAuth2)
+Animation: Framer Motion
+Testing & Deployment: Jest, React Testing Library, Azure Static Web Apps, CI/CD via Azure DevOps
+Key Responsibilities:
+Built the complete frontend architecture including responsive sidebar layout, routing, and animated
+page transitions.
+Integrated Okta SSO for secure authentication and route protection across the application.
+Implemented RTK Query for all API interactions with caching and real-time updates.
+Developed an admin panel for training data management (CRUD) and patent database operations.
+Configured CI/CD pipeline for automated deployment on Azure Static Web Apps.
+Syntec Systems India Pvt Ltd
+Frontend Developer (React.js, TypeScript) | September 2025 – October 2025
+Project: Sureforce
+Role: Frontend Developer
+Overview: Worked on an insurance management dashboard for US-based third-party insurance agencies,
+contributing to bug fixes, UI revamping, API testing, and small-scale UI development.
+Key Technologies:
+Frontend: React.js, TypeScript
+State Management: TanStack Query (React Query)
+Tools: GitHub, REST APIs
+Key Responsibilities:
+Resolved UI bugs and conducted UI testing to ensure consistent functionality across the dashboard.
+Performed API testing to validate seamless frontend-backend integration.
+Revamped existing screens and contributed to small-scale UI development.
+Captelex Software Technologies Pvt Ltd
+Frontend Developer (React.js, Next.js, TypeScript) | January 2024 – June 2025
+Project: Portfolio & Blog Platform
+Role: Frontend Developer
+Overview: Developed a portfolio and blogging platform with server-side rendering (SSR), improving SEO
+rankings by 40% and increasing user engagement by 30%. Optimized content caching and state
+management, reducing data retrieval time by 25%.
+Key Technologies:
+Frontend: React.js, Next.js, TypeScript, Material UI
+State Management: Redux Saga, Context API
+Optimization: SSR, Lazy Loading, Image Compression
+Testing & Deployment: Jest, React Testing Library, CI/CD Pipelines
+Key Responsibilities:
+Implemented SSR with Next.js, reducing load times by 35%.
+Created a custom blog editor, boosting content publishing speed by 40%.
+Managed state efficiently with Redux Saga, ensuring faster data retrieval.
+Enhanced asset delivery, reducing bandwidth usage by 20%.
+Configured CI/CD pipelines, automating deployments and test execution.
+Captelex Software Technologies Pvt Ltd
+Frontend Developer (React.js, TypeScript) | September 2022 – October 2023
+Project: AI-Powered Form Builder
+Role: Frontend Developer
+Overview: Built an AI-powered form builder, reducing manual form creation time by 50% and improving
+form submission accuracy by 35%. Enhanced UI responsiveness, resulting in 45% faster user
+interactions.
+Key Technologies:
+Frontend: React.js, TypeScript, Tailwind CSS.
+State Management: Redux Thunk, Context API.
+AI Integration: OpenAI API.
+Optimization: Virtual DOM, Debouncing.
+Testing & Deployment: Jest, React Testing Library, CI/CD Pipelines.
+Key Responsibilities:
+Built an interactive form editor, reducing manual input effort by 50%.
+Integrated AI-powered suggestions, cutting form setup time by 45%.
+Applied Redux Thunk for managing dynamic interactions.
+Reduced initial load time through lazy loading and refined caching.
+Captelex Software Technologies Pvt Ltd
+Frontend Intern (React.js, TypeScript) | March 2022 – August 2022
+Project: E-Commerce Platform
+Role: Frontend Intern
+Overview: Contributed to a scalable e-commerce platform, improving search efficiency by 40% and
+increasing mobile conversions by 15%. Enhanced UI performance, leading to smoother navigation and
+improved checkout flow.
+Key Technologies:
+Frontend: React.js, TypeScript, Material UI
+State Management: Redux Saga, Context API
+Optimization: Lazy Loading, Code Splitting, Responsive Design
+Testing & Deployment: Jest, React Testing Library, CI/CD Pipelines
+Key Responsibilities:
+Designed responsive UI components, enhancing engagement by 20%.
+Developed real-time product filtering, increasing search efficiency by 40%.
+Applied Redux Saga for cart and session management.
+Enhanced image processing, reducing total load time.
+Assisted in debugging and testing, decreasing UI bugs by 90%.
+Personal Project (In Progress)
+Full Stack Developer (Next.js, FastAPI) | 2025 - Present
+Project: AI-Powered Learning Platform with Real-Time Avatar
+Role: Full Stack Developer
+Overview: Building a full-stack AI learning platform with real-time AI avatar, voice interaction, intelligent
+tutoring, and personalized learning paths. Implementing production-grade infrastructure with
+containerization and load balancing for high availability.
+Key Technologies:
+Frontend: Next.js, TypeScript, Tailwind CSS
+Backend: FastAPI, Python, WebSockets
+AI: Gemini Live API, RAG, LLM Fine-Tuning, Prompt Engineering
+Databases: PostgreSQL, ChromaDB (Vector Database)
+DevOps: Docker, Nginx, Load Balancer, CI/CD Pipelines
+Key Responsibilities:
+Built real-time AI avatar with lip-sync and gestures using WebSocket streaming
+Implemented RAG system with ChromaDB and PostgreSQL for intelligent document retrieval with
+permission filtering
+Fine-tuned LLMs for domain-specific educational content and personalized tutoring
+Developed adaptive learning engine with lesson planner, quiz generator, and difficulty scaling
+Designed recommendation system for skill gap analysis and personalized certifications
+Containerized application stack using Docker with multi-container orchestration
+Configured Nginx as reverse proxy with load balancing and SSL termination
+Set up CI/CD pipeline for automated testing, building, and deployment
+ADDITIONAL INFORMATION
+Employee of the Month (Intern): Recognized at Captelex Software Technologies Pvt Ltd for delivering
+user-friendly designs, enhancing application functionality, and ensuring project deadlines were met
+efficiently.
+Client Excellence Recognition: Acknowledged for improving platform usability, increasing user
+engagement by 25%, and enhancing system efficiency by 20%.
+Certifications: Ui Developer Certification from Motherson Group
+Languages: English, Hindi, Telugu
