@@ -1,0 +1,15 @@
+/* ============================================================
+   PORTFOLIO MAIN STYLESHEET (BARREL IMPORT)
+   ============================================================ */
+
+@import './styles/variables.css';
+@import './styles/layout.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/sections.css';
+@import './styles/boot.css';
+@import './styles/animations.css';
+@import './styles/bot.css';
+@import './styles/innovations.css';
+
+

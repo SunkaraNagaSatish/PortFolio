@@ -1,0 +1,514 @@
+/* ============================================================
+   ADVANCED & INNOVATIVE FEATURE STYLES
+   ============================================================ */
+
+/* 1. Command Palette Modal (Ctrl + K) */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: rgba(8, 9, 14, 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  animation: cmdFadeIn 0.2s ease-out;
+}
+
+@keyframes cmdFadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cmd-dialog {
+  width: 620px;
+  max-width: calc(100vw - 32px);
+  background: rgba(14, 16, 24, 0.96);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(45, 212, 191, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cmd-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(20, 23, 34, 0.8);
+}
+
+.cmd-search-icon {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cmd-input::placeholder {
+  color: var(--text-dim);
+}
+
+.cmd-kbd-esc {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cmd-results {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmd-empty {
+  padding: 30px 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  border: 1px solid transparent;
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+  background: rgba(45, 212, 191, 0.08);
+  border-color: var(--cyan-glow);
+}
+
+.cmd-item-icon {
+  font-size: 1.1rem;
+  width: 28px;
+  text-align: center;
+}
+
+.cmd-item-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmd-item-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cmd-item-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cmd-item-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid var(--cyan-glow);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.cmd-footer {
+  padding: 10px 20px;
+  background: rgba(10, 11, 16, 0.95);
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.cmd-footer kbd {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.cmd-meta {
+  color: var(--cyan);
+}
+
+/* 2. Nav Actions Extra Buttons */
+.nav-mode-btn,
+.nav-cmd-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.nav-mode-btn:hover,
+.nav-cmd-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.nav-mode-btn.recruiter {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+
+.nav-cmd-btn kbd {
+  font-size: 0.64rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+@media (max-width: 868px) {
+  .nav-mode-btn--desktop,
+  .nav-cmd-btn--desktop {
+    display: none;
+  }
+}
+
+/* 3. Live RAG Sandbox Component */
+.rag-sandbox-card {
+  margin-top: 36px;
+  background: rgba(14, 16, 24, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(45, 212, 191, 0.1);
+}
+
+.rag-sandbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rag-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid var(--cyan-glow);
+  padding: 3px 10px;
+  border-radius: 14px;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.rag-title-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.rag-status-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.rag-presets {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.rag-preset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.rag-preset-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.rag-preset-btn.active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.rag-visualizer {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 18px;
+}
+
+@media (max-width: 768px) {
+  .rag-visualizer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rag-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-num {
+  font-size: 0.65rem;
+  color: var(--cyan);
+  background: rgba(45, 212, 191, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.vector-box code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #a7f3d0;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 8px;
+  display: block;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.vector-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-dim);
+  display: block;
+  margin-top: 6px;
+}
+
+.results-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rag-result-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.rag-res-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.rag-score {
+  color: var(--green);
+}
+
+.rag-source {
+  color: var(--text-dim);
+  font-size: 0.68rem;
+}
+
+.rag-chunk {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.rag-loading {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  justify-content: center;
+}
+
+/* 4. Live Telemetry Bar */
+.telemetry-bar {
+  background: rgba(14, 16, 24, 0.9);
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 6px 0;
+}
+
+.telemetry-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.telemetry-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.telemetry-dot.live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+.telemetry-label {
+  color: var(--text-dim);
+}
+
+.telemetry-val {
+  color: var(--text-muted);
+}
+
+.telemetry-val.highlight {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.telemetry-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--line);
+}
+
+@media (max-width: 640px) {
+  .telemetry-divider {
+    display: none;
+  }
+}
+
+/* 5. Executive / Recruiter View Mode Overrides */
+body.view-recruiter .rag-sandbox-card {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+body.view-recruiter .recruiter-banner {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(124, 92, 255, 0.15) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #38bdf8;
+}
+
+/* 1-Click Meeting Request Pills in Bot */
+.tool-event-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bot-slot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bot-book-slot-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #0a0b10;
+  background: linear-gradient(135deg, var(--green) 0%, #38bdf8 100%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.bot-book-slot-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.45);
+}
