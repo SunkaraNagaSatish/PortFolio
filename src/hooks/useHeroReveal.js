@@ -2,38 +2,38 @@ import { useCallback, useEffect, useState } from 'react';
 import { heroWords } from '../data/portfolio';
 
 export function useHeroReveal(reduceMotion, bootComplete) {
-  const [titleReady, setTitleReady] = useState(false);
   const [heroExtrasVisible, setHeroExtrasVisible] = useState(false);
 
   const revealHeroExtras = useCallback(() => {
     const elements = document.querySelectorAll('.reveal-hero');
     elements.forEach((el, index) => {
-      setTimeout(() => el.classList.add('in'), 120 + index * 130);
+      setTimeout(() => el.classList.add('in'), 100 + index * 100);
     });
     setHeroExtrasVisible(true);
   }, []);
 
   useEffect(() => {
-    if (!bootComplete) return;
-
-    setTitleReady(true);
-
-    if (reduceMotion) {
-      document.querySelectorAll('.reveal-hero').forEach((el) => el.classList.add('in'));
-      setHeroExtrasVisible(true);
-      return;
+    // Reveal hero elements on load or when boot completes
+    if (bootComplete || reduceMotion) {
+      if (reduceMotion) {
+        document.querySelectorAll('.reveal-hero').forEach((el) => el.classList.add('in'));
+        setHeroExtrasVisible(true);
+      } else {
+        revealHeroExtras();
+      }
+      // Force trigger scroll/layout update for all observers
+      setTimeout(() => {
+        window.dispatchEvent(new Event('scroll'));
+      }, 50);
     }
-
-    revealHeroExtras();
   }, [bootComplete, reduceMotion, revealHeroExtras]);
 
-  const titleElements = titleReady
-    ? heroWords.map((word, index) => ({
-        word: word.replace(/@/g, ''),
-        accent: word.startsWith('@'),
-        index,
-      }))
-    : [];
+  // Always return titleElements to prevent layout shift & collapsed <h1> height on load
+  const titleElements = heroWords.map((word, index) => ({
+    word: word.replace(/@/g, ''),
+    accent: word.startsWith('@'),
+    index,
+  }));
 
   return { titleElements, heroExtrasVisible };
 }

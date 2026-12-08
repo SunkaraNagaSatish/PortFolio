@@ -1,4 +1,5 @@
 import { genaiCards } from '../data/portfolio';
+import RagSandbox from './RagSandbox';
 
 export default function GenAISection() {
   return (
@@ -23,6 +24,9 @@ export default function GenAISection() {
           </div>
         ))}
       </div>
+
+      {/* Interactive Vector Search & RAG Sandbox */}
+      <RagSandbox />
     </section>
   );
 }

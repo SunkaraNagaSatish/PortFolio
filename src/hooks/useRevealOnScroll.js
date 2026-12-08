@@ -12,6 +12,21 @@ export function useRevealOnScroll(selector = '.reveal') {
       groups[parent] += 1;
     });
 
+    const checkVisible = () => {
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      elements.forEach((el) => {
+        if (el.classList.contains('in')) return;
+        const rect = el.getBoundingClientRect();
+        // Immediately reveal if element is inside or near the viewport
+        if (rect.top < windowHeight * 1.15 && rect.bottom > -50) {
+          el.classList.add('in');
+        }
+      });
+    };
+
+    // Immediate check on mount
+    checkVisible();
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -21,10 +36,23 @@ export function useRevealOnScroll(selector = '.reveal') {
           }
         });
       },
-      { threshold: 0.1 },
+      {
+        threshold: 0.05,
+        rootMargin: '120px 0px 80px 0px',
+      },
     );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    elements.forEach((el) => {
+      observer.observe(el);
+    });
+
+    window.addEventListener('scroll', checkVisible, { passive: true });
+    window.addEventListener('resize', checkVisible, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkVisible);
+      window.removeEventListener('resize', checkVisible);
+    };
   }, [selector]);
 }

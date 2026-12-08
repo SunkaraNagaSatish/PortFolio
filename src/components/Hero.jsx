@@ -28,9 +28,10 @@ export default function Hero({ bootComplete, reduceMotion }) {
             ))}
           </h1>
           <p className="lede">
-            Full stack developer, 4 years in — the last 1 spent almost entirely inside voice AI and
-            retrieval: interview systems you can interrupt mid-sentence, RAG pipelines that stay
-            grounded, and the React/Next.js front ends that ship all of it.
+            Full stack developer, 4 years in — the last 1 spent almost entirely inside Generative AI:
+            agentic workflows that triage real support email into Snowflake, voice interview systems
+            you can interrupt mid-sentence, RAG pipelines that stay grounded, and the React/Next.js
+            and FastAPI stacks that ship all of it.
           </p>
           <div className="hero-ctas">
             <a
@@ -58,9 +59,6 @@ export default function Hero({ bootComplete, reduceMotion }) {
         </div>
         <div className="core-card reveal-hero">
           <CoreCanvas reduceMotion={reduceMotion} />
-          <div className="cap">
-            core.status → <b>active</b>
-          </div>
         </div>
       </div>
     </section>
