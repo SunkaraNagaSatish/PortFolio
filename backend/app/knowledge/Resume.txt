@@ -1,0 +1,158 @@
+SUNKARA NAGASATISH
+FULL STACK DEVELOPER
+Machilipatnam, India |
+nagsatish7893@gmail.com | 7893605524
+LinkedIn Profile |
+Portfolio
+PROFESSIONAL SUMMARY
+Full Stack Developer with 4 years of experience building scalable web applications, Generative AI
+integrations, and end-to-end system architectures. Developed enterprise-grade applications for global
+clients including Motherson Group, integrating AI voice interfaces (ElevenLabs, Azure Speech SDK), Okta
+SSO authentication, Microsoft Graph API, and real-time data management. Currently developing an
+AI-powered email automation and ticket management platform using LLM orchestration and Agentic AI.
+Built specialized agents for incident categorization, notifications, and SLA monitoring, integrating
+Microsoft Graph API, Snowflake DB, and Snowflake Cortex AI. Experienced in semantic layer development
+and Natural Language-to-SQL workflows.
+Proficient in LLM fine-tuning, RAG systems, ChromaDB, PostgreSQL, React.js, Next.js, FastAPI, and
+WebSockets. Experienced in prompt engineering, Docker containerization, Azure App Service, and CI/CD
+pipelines. Strong understanding of HTTP/HTTPS, DNS, TCP, TLS handshakes, Nginx, and load balancing.
+Delivered 40% improvement in SEO rankings, 50% reduction in form creation time, and 35% increase in
+user engagement.
+TECHNICAL SKILLS
+Frontend: HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, Material UI, Ant Design
+Backend: Python, FastAPI, REST APIs, WebSockets, API Gateway, Microsoft Graph API
+State Management: Redux, Context API, Redux Saga, RTK Query
+Generative AI & LLM: RAG, LLM Integration, Prompt Engineering, LLM Fine-Tuning, LLM Orchestration,
+Agentic AI, Multi-Agent Workflows, Gemini Live API, OpenAI API, Context Building
+AI Agents & Automation: Incident Categorization, Notification Agents, SLA Monitoring Agents, Workflow
+Automation, Natural Language-to-SQL
+Databases & Data: PostgreSQL, Snowflake DB, Snowflake Cortex AI, ChromaDB, Vector Databases, SQL,
+Semantic Layer
+Cloud & Deployment: Microsoft Azure, Azure App Service, Azure Static Web Apps, Azure DevOps, CI/CD
+Pipelines
+DevOps & Infrastructure: Docker, Containerization, Docker Images, Container Debugging, Nginx, Load
+Balancing
+Networking & Security: HTTP/HTTPS, DNS, TCP/IP, TLS Handshake
+Authentication: Okta SSO, OAuth 2.0, PKCE
+Development Tools & Collaboration: Git, GitHub, Jira, Mirage.js
+Testing: Jest, React Testing Library
+Methodologies: Agile/Scrum, API Integration, Web Services
+PROFESSIONAL EXPERIENCE
+Software Engineer — iQode Digital Solutions Pvt Ltd, Hyderabad | Oct 2025 – Present
+Software Developer — Syntec Solutions, Hyderabad | Sep 2025 – Oct 2025
+Software Developer — Captelex Software Technologies Pvt Ltd, Bangalore | Jul 2022 – Jul 2025
+Software Engineer Intern — Captelex Software Technologies Pvt Ltd | Jan 2022 – Jun 2022
+PROFESSIONAL WORK EXPERIENCE & PROJECTS
+1. AI-Powered Email Automation & Ticket Management Platform
+Company: iQode Digital Solutions | Role: Full Stack Development
+Developing an AI-powered email automation and ticket management platform. Incoming customer emails
+are retrieved through Microsoft Graph API, processed by an LLM to categorize incidents and cases, and
+stored in Snowflake DB. Categorized information is displayed on a dashboard for internal managers and
+analysts. The platform also supports case assignment, acknowledgement emails, and notifications.
+Key Technologies: Python, FastAPI, Microsoft Graph API, REST APIs, LLM Orchestration, Agentic AI,
+Snowflake DB, Snowflake Cortex AI, Semantic Layer, Natural Language-to-SQL
+Key Responsibilities:
+Developed the email-processing workflow to retrieve and classify incoming customer emails into incidents
+and cases.
+Built specialized notification and SLA monitoring agents.
+Integrated AI agents with Snowflake DB for data access and workflow automation.
+Implemented case assignment, acknowledgement emails, and notification workflows.
+Created a semantic layer in Snowflake to support LLM-driven data retrieval and Natural Language-to-SQL
+using Snowflake Cortex AI.
+Enabled categorized case information to be displayed through a dashboard for managers and analysts.
+2. TalentAI – AI-Powered Recruitment Platform
+Company: iQode Digital Solutions — Client: Motherson Group | Role: Frontend Developer (React.js) |
+Nov 2025 – Present
+Developed the frontend of an AI-powered recruitment platform for Motherson Technology Services,
+enabling HR teams to auto-generate job descriptions, screen and rank CVs, and conduct real-time
+AI-driven video interviews with voice interaction and automated candidate evaluation.
+Key Technologies: React.js (v18), TypeScript, Ant Design, Tailwind CSS, ElevenLabs WebSocket API,
+Azure Speech SDK, React Context API, Okta SSO (PKCE), Vite, CI/CD
+Key Responsibilities:
+Integrated ElevenLabs WebSocket API and Azure Speech SDK for real-time AI voice interviews with
+English, Hindi, and Japanese support.
+Implemented a barge-in/interrupt system allowing candidates to speak while the AI interviewer is talking.
+Developed the CV Ranker module with bulk resume uploads, AI-powered skill extraction, candidate
+shortlisting, and Excel export.
+Built HR dashboards for interview scheduling, automated invites, candidate tracking, and AI-generated
+feedback.
+Implemented Role-Based Access Control (RBAC) for admins, HR managers, and recruiters across
+organizations.
+Built a costing dashboard to track API usage, AI token consumption, and company-level billing metrics.
+3. KIP Bot – AI-Powered IP Assistant
+Company: iQode Digital Solutions — Client: Motherson Group | Role: Frontend Developer (React.js,
+TypeScript) | Oct 2025 – Present
+Developed the frontend of an enterprise AI-powered chatbot for Motherson Group's Intellectual Property
+team, supporting patent search, IP process guidance, and admin management of training data and patent
+databases.
+Key Technologies: React.js (v19), TypeScript, Ant Design, Tailwind CSS, Redux Toolkit, RTK Query, Okta
+SSO (PKCE), Framer Motion, Jest, Azure Static Web Apps, Azure DevOps CI/CD
+Key Responsibilities:
+Built the frontend architecture, including responsive sidebar layout, routing, and animated page
+transitions.
+Integrated Okta SSO for secure authentication and route protection.
+Implemented RTK Query for API interactions, caching, and updates.
+Developed an admin panel for training data management (CRUD) and patent database operations.
+Configured CI/CD pipelines for automated deployment to Azure Static Web Apps.
+4. Sureforce – Insurance Management Dashboard
+Company: Syntec Systems India Pvt Ltd | Role: Frontend Developer (React.js, TypeScript) | Sep 2025 – Oct
+2025
+Worked on an insurance management dashboard for US-based third-party insurance agencies, contributing
+to bug fixes, UI revamping, API testing, and small-scale UI development.
+Key Technologies: React.js, TypeScript, TanStack Query (React Query), GitHub, REST APIs
+Key Responsibilities:
+Resolved UI bugs and conducted UI testing to ensure consistent functionality across the dashboard.
+Performed API testing to validate frontend-backend integration.
+Revamped existing screens and contributed to small-scale UI development.
+5. Portfolio & Blog Platform
+Company: Captelex Software Technologies Pvt Ltd | Role: Frontend Developer (React.js, Next.js) | Jan
+2024 – Jun 2025
+Developed a portfolio and blogging platform with server-side rendering (SSR), improving SEO rankings by
+40% and increasing user engagement by 30%. Optimized content caching and state management, reducing
+data retrieval time by 25%.
+Key Technologies: React.js, Next.js, TypeScript, Material UI, Redux Saga, Context API, SSR, Lazy Loading,
+Image Compression, Jest, CI/CD Pipelines
+Key Responsibilities:
+Implemented SSR with Next.js, reducing load times by 35%.
+Created a custom blog editor, boosting content publishing speed by 40%.
+Managed state with Redux Saga to improve data retrieval.
+Enhanced asset delivery, reducing bandwidth usage by 20%.
+Configured CI/CD pipelines to automate deployments and test execution.
+6. AI-Powered Form Builder
+Company: Captelex Software Technologies Pvt Ltd | Role: Frontend Developer (React.js, TypeScript) | Sep
+2022 – Oct 2023
+Built an AI-powered form builder, reducing manual form creation time by 50% and improving form
+submission accuracy by 35%. Enhanced UI responsiveness, resulting in 45% faster user interactions.
+Key Technologies: React.js, TypeScript, Tailwind CSS, Redux Thunk, Context API, OpenAI API, Virtual
+DOM, Debouncing, Jest, CI/CD Pipelines
+Key Responsibilities:
+Built an interactive form editor, reducing manual input effort by 50%.
+Integrated AI-powered suggestions, cutting form setup time by 45%.
+Applied Redux Thunk to manage dynamic interactions.
+Reduced initial load time through lazy loading and refined caching.
+7. E-Commerce Platform
+Company: Captelex Software Technologies Pvt Ltd | Role: Frontend Intern (React.js, TypeScript) | Mar
+2022 – Aug 2022
+Contributed to a scalable e-commerce platform, improving search efficiency by 40% and increasing mobile
+conversions by 15%. Enhanced UI performance, leading to smoother navigation and an improved checkout
+flow.
+Key Technologies: React.js, TypeScript, Material UI, Redux Saga, Context API, Lazy Loading, Code
+Splitting, Responsive Design, Jest, CI/CD Pipelines
+Key Responsibilities:
+Designed responsive UI components, enhancing engagement by 20%.
+Developed real-time product filtering, increasing search efficiency by 40%.
+Applied Redux Saga for cart and session management.
+Enhanced image processing to reduce total load time.
+Assisted in debugging and testing, decreasing UI bugs by 90%.
+EDUCATION
+S.V Degree College
+Bachelor of Computer Science | June 2019 – August 2022
+Specialization: Computer Science
+ADDITIONAL INFORMATION
+Employee of the Month (Intern): Recognized at Captelex Software Technologies Pvt Ltd for delivering
+user-friendly designs, enhancing application functionality, and ensuring project deadlines were met
+efficiently.
+Client Excellence Recognition: Acknowledged for improving platform usability, increasing user
+engagement by 25%, and enhancing system efficiency by 20%.
+Certifications: UI Developer Certification from Motherson Group
+Languages: English, Hindi, Telugu
