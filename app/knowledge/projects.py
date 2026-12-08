@@ -1,5 +1,27 @@
 PROJECTS = [
     {
+        "name": "AI Email Automation & Ticket Management Platform",
+        "status": "In Progress",
+        "description": "Full-stack agentic platform that retrieves customer emails via Microsoft Graph API, classifies them into incidents/cases via LLM, and stores them in Snowflake DB.",
+        "technologies": ["Python", "FastAPI", "Microsoft Graph API", "REST APIs", "LLM Orchestration", "Agentic AI", "Snowflake DB", "Snowflake Cortex AI", "Semantic Layer", "Natural Language-to-SQL"],
+        "features": [
+            "Email-processing workflow retrieving and classifying incoming customer emails into incidents and cases",
+            "Specialized notification and SLA monitoring agents",
+            "AI agents integrated with Snowflake DB for data access and workflow automation",
+            "Case assignment, acknowledgement emails, and notification workflows",
+            "Semantic layer in Snowflake supporting LLM-driven data retrieval and Natural Language-to-SQL via Snowflake Cortex AI",
+            "Categorized case information displayed through a dashboard for managers and analysts",
+        ],
+        "responsibilities": [
+            "Developed the email-processing workflow and incident/case classification logic",
+            "Built the notification and SLA monitoring agents",
+            "Created the Snowflake semantic layer and Natural Language-to-SQL workflows via Snowflake Cortex AI",
+        ],
+        "results": [
+            "Automates incident/case triage end-to-end, from inbox to dashboard, for internal managers and analysts",
+        ],
+    },
+    {
         "name": "TalentAI",
         "status": "Live",
         "description": "AI voice interviews with real-time barge-in, automated CV ranking, RBAC, and per-company cost tracking.",
@@ -40,27 +62,6 @@ PROJECTS = [
         ],
         "results": [
             "Accelerated patent document retrieval and IP team efficiency",
-        ],
-    },
-    {
-        "name": "AI Learning Platform",
-        "status": "In Progress",
-        "description": "Real-time avatar, permission-aware RAG on ChromaDB + Postgres, containerized and load-balanced.",
-        "technologies": ["Next.js", "FastAPI", "Gemini Live API", "ChromaDB", "PostgreSQL", "Docker", "Nginx"],
-        "features": [
-            "Real-time AI avatar with lip-sync and gestures via WebSocket streaming",
-            "Permission-aware RAG pipeline on ChromaDB + PostgreSQL",
-            "Fine-tuned LLMs for domain-specific educational content and personalized tutoring",
-            "Adaptive learning engine — lesson planner, quiz generator, difficulty scaling",
-            "Recommendation system for skill-gap analysis and certifications",
-            "Dockerized multi-container stack behind Nginx, load balancing + CI/CD",
-        ],
-        "responsibilities": [
-            "Designed end-to-end avatar WebSocket integration and RAG pipeline",
-            "Architected containerization and load balancing",
-        ],
-        "results": [
-            "Demonstrates cutting-edge real-time GenAI avatar technology and RAG architecture",
         ],
     },
     {

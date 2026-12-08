@@ -1,23 +1,15 @@
 EXPERIENCE = [
     {
-        "company": "iQode (Client: Motherson Group)",
-        "role": "Full Stack & AI Engineer",
+        "company": "iQode Digital Solutions Pvt Ltd",
+        "role": "Software Engineer (Full Stack & AI)",
         "period": "Oct 2025 — Present",
         "highlights": [
-            "Built TalentAI: real-time barge-in voice interviews (ElevenLabs + Azure Speech SDK) in English, Hindi & Japanese.",
-            "Shipped CV Ranker for bulk resume parsing, AI skill extraction, and automated shortlisting.",
-            "Built live per-company AI cost dashboard tracking token spend.",
-            "Architected KIP Bot's frontend end-to-end — Okta SSO, RTK Query, patent admin panel, Azure deployment.",
-        ],
-    },
-    {
-        "company": "Personal R&D",
-        "role": "AI Architect / Developer",
-        "period": "2025 — Present",
-        "highlights": [
-            "Building AI Learning Platform featuring real-time AI avatar with lip-sync and gestures over WebSocket streaming.",
-            "Created permission-aware RAG pipeline on ChromaDB + PostgreSQL.",
-            "Fine-tuned LLMs for domain tutoring behind Docker + Nginx with CI/CD.",
+            "Developing an AI-powered email automation & ticket management platform — LLM orchestration and Agentic AI.",
+            "Built specialized agents for incident categorization, notifications, and SLA monitoring.",
+            "Integrated Microsoft Graph API and Snowflake DB for email retrieval and workflow automation.",
+            "Created a semantic layer in Snowflake supporting Natural Language-to-SQL via Snowflake Cortex AI.",
+            "Built TalentAI (Client: Motherson Group): real-time barge-in voice interviews (ElevenLabs + Azure Speech SDK) in English, Hindi & Japanese; CV Ranker; per-company AI cost dashboard.",
+            "Architected KIP Bot's frontend end-to-end (Client: Motherson Group) — Okta SSO, RTK Query, patent admin panel, Azure deployment.",
         ],
     },
     {

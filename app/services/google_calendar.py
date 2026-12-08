@@ -83,17 +83,41 @@ class GoogleCalendarService:
             tz = timezone(timedelta(hours=5, minutes=30), name="Asia/Kolkata")
         
         target_date = datetime.strptime(date_str, "%Y-%m-%d").date()
+
+        # Sunday check (weekday 6 in Python)
+        if target_date.weekday() == 6:
+            now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M IST")
+            return {
+                "date": date_str,
+                "current_time": now_str,
+                "timezone": self.timezone_str,
+                "window": {
+                    "start": start_time_str,
+                    "end": end_time_str,
+                },
+                "slot_duration_minutes": duration_minutes,
+                "available_slots": [],
+                "note": "Satish is not available on Sundays (day off).",
+            }
+
         try:
             start_t = datetime.strptime(start_time_str, "%H:%M").time()
             end_t = datetime.strptime(end_time_str, "%H:%M").time()
         except ValueError as e:
             raise ValueError(f"Invalid date or time format. Expected YYYY-MM-DD and HH:MM: {e}")
 
+        # Clamp to standard office hours (09:00 - 18:00 IST)
+        office_open = time(9, 0)
+        office_close = time(18, 0)
+        start_t = max(start_t, office_open)
+        end_t = min(end_t, office_close)
+
+        if start_t >= end_t:
+            start_t = office_open
+            end_t = office_close
+
         window_start = datetime.combine(target_date, start_t).replace(tzinfo=tz)
         window_end = datetime.combine(target_date, end_t).replace(tzinfo=tz)
-
-        if window_start >= window_end:
-            window_end = window_start + timedelta(hours=4)
 
         busy_intervals = self._fetch_busy_intervals(window_start, window_end)
         available_slots = self._calculate_free_slots(

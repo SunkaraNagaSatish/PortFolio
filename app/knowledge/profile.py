@@ -7,14 +7,20 @@ PROFILE = {
     "linkedin": "https://www.linkedin.com/in/naga-satish-sunkara-226073247",
     "github": "https://github.com/naga-satish-sunkara",
     "summary": (
-        "Full Stack Developer specializing in building high-performance web applications, "
-        "real-time AI voice integrations, and enterprise RAG pipelines. Experience delivering "
-        "scalable products for clients like Motherson Group."
+        "Full Stack Developer with 4 years of experience building scalable web applications, "
+        "Generative AI integrations, and end-to-end system architectures. Delivered enterprise-grade "
+        "applications for global clients including Motherson Group, integrating AI voice interfaces, "
+        "Okta SSO, and Microsoft Graph API. Currently developing an AI-powered email automation and "
+        "ticket management platform using LLM orchestration and Agentic AI."
     ),
-    "current_focus": "Building real-time AI agents, permission-aware RAG pipelines, and interactive portfolio systems.",
+    "current_focus": (
+        "Building an AI-powered email automation & ticket management platform at iQode — specialized "
+        "agents for incident categorization, notifications, and SLA monitoring, integrating Microsoft "
+        "Graph API, Snowflake DB, and Snowflake Cortex AI with a semantic layer and NL-to-SQL."
+    ),
     "highlights": [
+        "🤖 Agentic AI — incident, notification & SLA monitoring agents on Snowflake Cortex AI",
         "🎙️ Real-time voice AI with barge-in interrupts (ElevenLabs + Azure Speech SDK)",
-        "🧠 End-to-end RAG pipelines — ChromaDB + PostgreSQL",
         "📈 40% SEO lift · 50% faster form creation · 35% more user engagement",
         "🏢 Shipped enterprise solutions for client Motherson Group (TalentAI & KIP Bot)",
     ],

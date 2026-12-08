@@ -68,6 +68,7 @@ class GeminiService:
             for item in conversation_history:
                 role = "user" if item.get("role") in ["user", "human"] else "model"
                 contents.append(types.Content(role=role, parts=[types.Part.from_text(text=item.get("content", ""))]))
+            contents.append(types.Content(role="user", parts=[types.Part.from_text(text=message)]))
 
             from datetime import datetime, timedelta, timezone
             IST = timezone(timedelta(hours=5, minutes=30), name="Asia/Kolkata")
@@ -146,12 +147,13 @@ class GeminiService:
     def _offline_answer(self, message: str) -> str:
         msg = message.lower()
         if "availab" in msg or "free" in msg or "calendar" in msg or "tomorrow" in msg or "today" in msg:
-            avail = get_availability(date="tomorrow")
+            target_date = "today" if ("today" in msg or "now" in msg) else "tomorrow"
+            avail = get_availability(date=target_date)
             slots = avail.get("available_slots", [])
             if slots:
-                slot_strs = [f"🟢 {s['start']}–{s['end']} IST" for s in slots[:3]]
+                slot_strs = [f"🟢 {s['start']}–{s['end']} IST" for s in slots]
                 return f"Satish has availability windows on {avail['date']}:\n\n" + "\n".join(slot_strs)
-            return "Satish is currently fully booked during regular hours for that date."
+            return f"Satish is currently fully booked during regular hours on {avail['date']}."
 
         if "talentai" in msg:
             p = get_project_details("TalentAI")

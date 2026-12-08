@@ -101,12 +101,15 @@ def get_availability(
     Check Satish's calendar availability for a given date (YYYY-MM-DD) and time range (HH:MM).
     Returns available time slots in IST (Asia/Kolkata) without exposing event names.
     """
+    from datetime import datetime, timedelta, timezone
+    IST = timezone(timedelta(hours=5, minutes=30), name="Asia/Kolkata")
+    now_ist = datetime.now(IST)
+
     resolved_date = date
-    today = datetime.now()
-    if date.lower() == "today":
-        resolved_date = today.strftime("%Y-%m-%d")
+    if date.lower() in ["today", "now"]:
+        resolved_date = now_ist.strftime("%Y-%m-%d")
     elif date.lower() == "tomorrow":
-        resolved_date = (today + timedelta(days=1)).strftime("%Y-%m-%d")
+        resolved_date = (now_ist + timedelta(days=1)).strftime("%Y-%m-%d")
 
     return calendar_service.get_availability(
         date_str=resolved_date,
@@ -144,7 +147,7 @@ TOOL_DECLARATIONS = [
         "parameters": {
             "type": "OBJECT",
             "properties": {
-                "project_name": {"type": "STRING", "description": "Name of the project (e.g. TalentAI, KIP Bot, AI Learning Platform)."}
+                "project_name": {"type": "STRING", "description": "Name of the project (e.g. TalentAI, KIP Bot, AI Email Automation & Ticket Management Platform)."}
             },
             "required": ["project_name"],
         },
