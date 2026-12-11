@@ -32,7 +32,7 @@ export default function BackgroundScene({ reduceMotion }) {
 
     // 1. 3D Neural Network Nodes & Connection Beams
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const nodeCount = isMobile ? 45 : 85;
+    const nodeCount = isMobile ? 36 : 85;
     const connectionMaxDist = isMobile ? 3.2 : 4.2;
 
     const nodePositions = new Float32Array(nodeCount * 3);
@@ -102,7 +102,7 @@ export default function BackgroundScene({ reduceMotion }) {
     mainGroup.add(linesMesh);
 
     // Floating Ambient Dust Particles
-    const dustCount = isMobile ? 60 : 130;
+    const dustCount = isMobile ? 48 : 130;
     const dustPositions = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i += 1) {
       dustPositions[i * 3] = (Math.random() - 0.5) * 28;
@@ -145,9 +145,15 @@ export default function BackgroundScene({ reduceMotion }) {
 
     const clock = new THREE.Clock();
     let frameId;
+    let frameCount = 0;
+    // Recomputing the O(n^2) proximity graph every frame is unnecessary CPU
+    // work for a decorative effect — skip frames on mobile to leave more of
+    // the main thread free for scroll compositing.
+    const connectionStride = isMobile ? 2 : 1;
 
     const animate = () => {
       const elapsed = clock.getElapsedTime();
+      frameCount += 1;
 
       mouse.x += (mouse.targetX - mouse.x) * 0.04;
       mouse.y += (mouse.targetY - mouse.y) * 0.04;
@@ -170,56 +176,58 @@ export default function BackgroundScene({ reduceMotion }) {
         nodesGeo.attributes.position.needsUpdate = true;
 
         // 2. Build Connection Line Segments dynamically based on proximity
-        const linePosArr = linesGeo.attributes.position.array;
-        const lineColArr = linesGeo.attributes.color.array;
-        let lineVertexIdx = 0;
+        if (frameCount % connectionStride === 0) {
+          const linePosArr = linesGeo.attributes.position.array;
+          const lineColArr = linesGeo.attributes.color.array;
+          let lineVertexIdx = 0;
 
-        for (let i = 0; i < nodeCount; i += 1) {
-          const x1 = posArr[i * 3];
-          const y1 = posArr[i * 3 + 1];
-          const z1 = posArr[i * 3 + 2];
+          for (let i = 0; i < nodeCount; i += 1) {
+            const x1 = posArr[i * 3];
+            const y1 = posArr[i * 3 + 1];
+            const z1 = posArr[i * 3 + 2];
 
-          for (let j = i + 1; j < nodeCount; j += 1) {
-            const x2 = posArr[j * 3];
-            const y2 = posArr[j * 3 + 1];
-            const z2 = posArr[j * 3 + 2];
+            for (let j = i + 1; j < nodeCount; j += 1) {
+              const x2 = posArr[j * 3];
+              const y2 = posArr[j * 3 + 1];
+              const z2 = posArr[j * 3 + 2];
 
-            const dx = x1 - x2;
-            const dy = y1 - y2;
-            const dz = z1 - z2;
-            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+              const dx = x1 - x2;
+              const dy = y1 - y2;
+              const dz = z1 - z2;
+              const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-            if (dist < connectionMaxDist) {
-              const alpha = (1 - dist / connectionMaxDist) * 0.65;
+              if (dist < connectionMaxDist) {
+                const alpha = (1 - dist / connectionMaxDist) * 0.65;
 
-              // Line start vertex
-              linePosArr[lineVertexIdx * 3] = x1;
-              linePosArr[lineVertexIdx * 3 + 1] = y1;
-              linePosArr[lineVertexIdx * 3 + 2] = z1;
+                // Line start vertex
+                linePosArr[lineVertexIdx * 3] = x1;
+                linePosArr[lineVertexIdx * 3 + 1] = y1;
+                linePosArr[lineVertexIdx * 3 + 2] = z1;
 
-              const col1 = baseColors[i];
-              lineColArr[lineVertexIdx * 3] = col1.r * alpha;
-              lineColArr[lineVertexIdx * 3 + 1] = col1.g * alpha;
-              lineColArr[lineVertexIdx * 3 + 2] = col1.b * alpha;
-              lineVertexIdx += 1;
+                const col1 = baseColors[i];
+                lineColArr[lineVertexIdx * 3] = col1.r * alpha;
+                lineColArr[lineVertexIdx * 3 + 1] = col1.g * alpha;
+                lineColArr[lineVertexIdx * 3 + 2] = col1.b * alpha;
+                lineVertexIdx += 1;
 
-              // Line end vertex
-              linePosArr[lineVertexIdx * 3] = x2;
-              linePosArr[lineVertexIdx * 3 + 1] = y2;
-              linePosArr[lineVertexIdx * 3 + 2] = z2;
+                // Line end vertex
+                linePosArr[lineVertexIdx * 3] = x2;
+                linePosArr[lineVertexIdx * 3 + 1] = y2;
+                linePosArr[lineVertexIdx * 3 + 2] = z2;
 
-              const col2 = baseColors[j];
-              lineColArr[lineVertexIdx * 3] = col2.r * alpha;
-              lineColArr[lineVertexIdx * 3 + 1] = col2.g * alpha;
-              lineColArr[lineVertexIdx * 3 + 2] = col2.b * alpha;
-              lineVertexIdx += 1;
+                const col2 = baseColors[j];
+                lineColArr[lineVertexIdx * 3] = col2.r * alpha;
+                lineColArr[lineVertexIdx * 3 + 1] = col2.g * alpha;
+                lineColArr[lineVertexIdx * 3 + 2] = col2.b * alpha;
+                lineVertexIdx += 1;
+              }
             }
           }
-        }
 
-        linesGeo.setDrawRange(0, lineVertexIdx);
-        linesGeo.attributes.position.needsUpdate = true;
-        linesGeo.attributes.color.needsUpdate = true;
+          linesGeo.setDrawRange(0, lineVertexIdx);
+          linesGeo.attributes.position.needsUpdate = true;
+          linesGeo.attributes.color.needsUpdate = true;
+        }
 
         // Group Parallax
         mainGroup.rotation.y = mouse.x * 0.25;
@@ -232,11 +240,22 @@ export default function BackgroundScene({ reduceMotion }) {
       frameId = requestAnimationFrame(animate);
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = null;
+      } else if (!frameId) {
+        animate();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     animate();
 
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (frameId) cancelAnimationFrame(frameId);
 
       nodesGeo.dispose();

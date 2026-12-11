@@ -9,6 +9,7 @@ from app.knowledge.projects import PROJECTS
 from app.knowledge.current_work import CURRENT_WORK
 from app.knowledge.resume import RESUME_TEXT
 from app.services.google_calendar import GoogleCalendarService
+from app.services.telegram_notify import telegram_notifier
 
 calendar_service = GoogleCalendarService()
 
@@ -119,6 +120,25 @@ def get_availability(
     )
 
 
+def send_contact_message(
+    message: str,
+    name: Optional[str] = None,
+    contact_info: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Deliver a visitor's message directly to Satish (via Telegram) when they
+    want to get in touch, rather than just checking availability.
+    """
+    if not message or not message.strip():
+        return {"delivered": False, "reason": "Message is empty."}
+
+    return telegram_notifier.send_message(
+        name=(name or "").strip(),
+        contact_info=(contact_info or "").strip(),
+        message=message.strip(),
+    )
+
+
 # Registered tool dictionary for backend routing
 TOOL_DISPATCHER = {
     "search_portfolio": search_portfolio,
@@ -126,6 +146,7 @@ TOOL_DISPATCHER = {
     "get_experience": get_experience,
     "get_skills": get_skills,
     "get_availability": get_availability,
+    "send_contact_message": send_contact_message,
 }
 
 # Declarations for Gemini API function calling schema
@@ -184,6 +205,19 @@ TOOL_DECLARATIONS = [
                 "duration_minutes": {"type": "INTEGER", "description": "Duration of slot in minutes (default: 30)."},
             },
             "required": ["date"],
+        },
+    },
+    {
+        "name": "send_contact_message",
+        "description": "Deliver a visitor's message directly to Satish when they want to get in touch, ask something off-script, or leave feedback. Ask for their name and a way to reach them (email or phone) before sending if they haven't given one.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "message": {"type": "STRING", "description": "The message content to deliver to Satish."},
+                "name": {"type": "STRING", "description": "The visitor's name, if given."},
+                "contact_info": {"type": "STRING", "description": "The visitor's email or phone number, if given, so Satish can reply."},
+            },
+            "required": ["message"],
         },
     },
 ]

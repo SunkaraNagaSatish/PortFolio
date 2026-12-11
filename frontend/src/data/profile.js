@@ -9,14 +9,11 @@ export const contact = {
 export const heroWords = [
   'I',
   'build',
-  'the',
-  'layer',
-  'between',
-  'an',
-  '@LLM@',
-  'and',
-  'a',
-  'person.',
+  'full-stack',
+  'products',
+  'powered',
+  'by',
+  '@AI@.',
 ];
 
 export const highlights = [

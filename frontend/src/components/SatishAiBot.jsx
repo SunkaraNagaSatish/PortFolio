@@ -5,7 +5,7 @@ const INITIAL_MESSAGE = {
   id: 'welcome-1',
   role: 'model',
   content:
-    "Hi! I'm **Bot**, Satish's portfolio AI assistant. I can check Satish's real-time Google Calendar availability, answer questions about his 4+ years of full-stack engineering experience, or explain his projects like **TalentAI** & **KIP Bot**.\n\nHow can I help you today?",
+    "Hi! I'm **Bot**, Satish's portfolio AI assistant. I can check Satish's real-time Google Calendar availability, answer questions about his 4+ years of full-stack engineering experience, explain his projects like **TalentAI** & **KIP Bot**, or pass a message straight to him if you'd like to get in touch.\n\nHow can I help you today?",
   timestamp: new Date().toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
@@ -16,7 +16,7 @@ const SUGGESTIONS = [
   '📅 Is Satish available today?',
   "💻 What are Satish's top technical skills?",
   '🤖 Tell me about the email automation AI agents',
-  '🏢 What work did Satish ship for Motherson Group?',
+  '📨 I want to leave Satish a message',
 ];
 
 function parseInlineMarkdown(str) {
@@ -279,17 +279,21 @@ export default function SatishAiBot() {
     }
     if (ev.type === 'tool_call') {
       let label = `Executing ${ev.name}...`;
+      let icon = '📅';
       if (ev.name === 'get_availability') {
         label = `Checking Satish's Google Calendar (${ev.args?.date || 'Search'})...`;
       } else if (ev.name === 'get_project_details') {
         label = `Fetching ${ev.args?.project_id || 'project'} specs...`;
       } else if (ev.name === 'get_skills') {
         label = 'Retrieving technical stack...';
+      } else if (ev.name === 'send_contact_message') {
+        label = 'Sending your message to Satish...';
+        icon = '📨';
       }
       return (
         <div key={idx} className="tool-event-badge tool_call">
           <span className="tool-spinner" />
-          <span>📅 {label}</span>
+          <span>{icon} {label}</span>
         </div>
       );
     }
@@ -298,6 +302,10 @@ export default function SatishAiBot() {
       const slots = ev.result?.available_slots || [];
       if (ev.name === 'get_availability' && slots.length > 0) {
         resultText = `Found ${slots.length} available Google Calendar slots`;
+      } else if (ev.name === 'send_contact_message') {
+        resultText = ev.result?.delivered
+          ? 'Message delivered to Satish'
+          : ev.result?.reason || 'Could not deliver the message';
       }
       return (
         <div key={idx} className="tool-event-group">

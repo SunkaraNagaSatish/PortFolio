@@ -19,3 +19,7 @@ services:
         value: primary
       - key: FRONTEND_ORIGIN
         value: https://sunkaranagasatish.github.io
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
