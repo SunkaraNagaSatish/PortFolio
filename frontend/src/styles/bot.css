@@ -573,6 +573,24 @@
 }
 
 /* Mobile responsive overlay */
+@media (max-width: 768px) {
+  /* The persistent nudge tooltip eats too much screen on small viewports
+     and tends to sit on top of page content — keep just the compact
+     round trigger. */
+  .bot-trigger-tooltip {
+    display: none;
+  }
+
+  .bot-trigger-label {
+    display: none;
+  }
+
+  #satish-bot-trigger {
+    padding: 10px;
+    border-radius: 50%;
+  }
+}
+
 @media (max-width: 480px) {
   #satish-bot-trigger-wrap {
     bottom: 16px;

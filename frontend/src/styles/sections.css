@@ -7,6 +7,18 @@
   border-top: 1px solid var(--line-soft);
 }
 
+@media (max-width: 768px) {
+  .sec {
+    padding: 52px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sec {
+    padding: 42px 0;
+  }
+}
+
 .sec-head {
   margin-bottom: 40px;
   display: flex;
@@ -14,6 +26,12 @@
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .sec-head {
+    margin-bottom: 28px;
+  }
 }
 
 .eyebrow {
