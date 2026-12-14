@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { recordVisit } from '../utils/aiApi';
 
 export default function TelemetryBar() {
   const [latency, setLatency] = useState(14);
   const [tokens, setTokens] = useState(194);
+  const [visitsToday, setVisitsToday] = useState(null);
 
   // Micro jitter for live system feel
   useEffect(() => {
@@ -11,6 +13,13 @@ export default function TelemetryBar() {
       setTokens(190 + Math.floor(Math.random() * 8));
     }, 4000);
     return () => clearInterval(interval);
+  }, []);
+
+  // Real visitor count from the backend
+  useEffect(() => {
+    recordVisit().then((data) => {
+      if (data) setVisitsToday(data.today);
+    });
   }, []);
 
   return (
@@ -36,6 +45,15 @@ export default function TelemetryBar() {
           <span className="telemetry-label">AI Cost Optimizer:</span>
           <span className="telemetry-val highlight">$0.0024 / query</span>
         </div>
+        {visitsToday !== null && (
+          <>
+            <div className="telemetry-divider" />
+            <div className="telemetry-item">
+              <span className="telemetry-label">Visitors today:</span>
+              <span className="telemetry-val highlight">{visitsToday}</span>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

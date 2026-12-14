@@ -3,13 +3,16 @@ import { useEffect } from 'react';
 export function useRevealOnScroll(selector = '.reveal') {
   useEffect(() => {
     const elements = document.querySelectorAll(selector);
-    const groups = {};
+    // A plain object keyed by a DOM element coerces the key to a string —
+    // every element collapses to the same generic key, so this must be a
+    // Map to actually count per-parent instead of one global counter.
+    const groups = new Map();
 
     elements.forEach((el) => {
       const parent = el.closest('section, .sec, .hero, footer') || el.parentElement;
-      groups[parent] = groups[parent] || 0;
-      el.style.setProperty('--reveal-index', groups[parent]);
-      groups[parent] += 1;
+      const count = groups.get(parent) || 0;
+      el.style.setProperty('--reveal-index', count);
+      groups.set(parent, count + 1);
     });
 
     const checkVisible = () => {

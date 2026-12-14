@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import BootLoader from './components/BootLoader';
 import BackgroundEffects from './components/BackgroundEffects';
 import StatusBar from './components/StatusBar';
@@ -10,13 +10,16 @@ import ComponentsSection from './components/ComponentsSection';
 import GenAISection from './components/GenAISection';
 import DeployLog from './components/DeployLog';
 import Deployments from './components/Deployments';
+import GitHubActivity from './components/GitHubActivity';
 import Metrics from './components/Metrics';
 import Badges from './components/Badges';
+import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import ToTop from './components/ToTop';
 import CustomCursor from './components/CustomCursor';
-import SatishAiBot from './components/SatishAiBot';
 import CommandPalette from './components/CommandPalette';
+
+const SatishAiBot = lazy(() => import('./components/SatishAiBot'));
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 import { useCustomCursor } from './hooks/useCustomCursor';
@@ -34,6 +37,7 @@ function App() {
     'genai',
     'log',
     'deployments',
+    'activity',
     'metrics',
     'contact',
   ]);
@@ -103,11 +107,15 @@ function App() {
       <GenAISection />
       <DeployLog />
       <Deployments />
+      <GitHubActivity />
       <Metrics />
       <Badges />
+      <Testimonials />
       <Footer />
       <ToTop visible={showToTop} />
-      <SatishAiBot />
+      <Suspense fallback={null}>
+        <SatishAiBot />
+      </Suspense>
       <CommandPalette
         isOpen={isCmdOpen}
         onClose={() => setIsCmdOpen(false)}

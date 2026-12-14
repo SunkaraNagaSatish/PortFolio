@@ -3,7 +3,13 @@ export const contact = {
   phone: '+917893605524',
   phoneDisplay: '+91 78936 05524',
   linkedin: 'https://www.linkedin.com/in/naga-satish-sunkara-226073247',
-  github: 'https://github.com/naga-satish-sunkara',
+  github: 'https://github.com/SunkaraNagaSatish',
+  githubUsername: 'SunkaraNagaSatish',
+};
+
+export const nowBuilding = {
+  label: 'AI Email Automation & Ticket Management Platform',
+  detail: 'Agentic workflows triaging support email into Snowflake-backed incidents & cases',
 };
 
 export const heroWords = [

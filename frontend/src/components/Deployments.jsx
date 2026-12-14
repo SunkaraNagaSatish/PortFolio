@@ -45,11 +45,36 @@ function DeploymentCard({ deployment }) {
       </button>
       <div className="dcard-more">
         <div className="dcard-more-inner">
-          <ul>
-            {deployment.details.map((detail) => (
-              <li key={detail}>{detail}</li>
-            ))}
-          </ul>
+          {deployment.caseStudy ? (
+            <div className="case-study">
+              <div className="case-block">
+                <span className="case-label">Problem</span>
+                <p>{deployment.caseStudy.problem}</p>
+              </div>
+              <div className="case-block">
+                <span className="case-label">Approach</span>
+                <ul>
+                  {deployment.caseStudy.approach.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="case-block">
+                <span className="case-label">Impact</span>
+                <ul>
+                  {deployment.caseStudy.impact.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <ul>
+              {deployment.details.map((detail) => (
+                <li key={detail}>{detail}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { highlights } from '../data/portfolio';
+import { highlights, nowBuilding } from '../data/portfolio';
 import { useOperationalSince } from '../hooks/useOperationalSince';
 import { useHeroReveal } from '../hooks/useHeroReveal';
 import { handleNavClick } from '../utils/scroll';
@@ -12,9 +12,15 @@ export default function Hero({ bootComplete, reduceMotion }) {
     <section className="hero wrap" id="top">
       <div className="hero-grid">
         <div>
-          <div className="op-since">
-            <span className="d" />
-            <span>{operationalSince}</span>
+          <div className="hero-status-row">
+            <div className="op-since">
+              <span className="d" />
+              <span>{operationalSince}</span>
+            </div>
+            <div className="now-badge" title={nowBuilding.detail}>
+              <span className="d" />
+              <span>Now building: {nowBuilding.label}</span>
+            </div>
           </div>
           <h1 id="hero-title">
             {titleElements.map(({ word, accent, index }) => (

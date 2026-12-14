@@ -179,6 +179,21 @@ export async function sendChatMessage(userMessage, conversationHistory = []) {
 }
 
 /**
+ * Record a page visit for the live visitor counter
+ * POST /api/visits
+ */
+export async function recordVisit() {
+  try {
+    const response = await resilientFetch('/api/visits', { method: 'POST' });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch (error) {
+    console.warn('Visit counter unavailable:', error.message);
+    return null;
+  }
+}
+
+/**
  * Direct availability check
  * POST /api/availability
  */

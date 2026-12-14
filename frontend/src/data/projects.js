@@ -72,6 +72,20 @@ export const deployments = [
       'Role-based access control across admins, HR managers, and recruiters',
       'Live cost dashboard tracking per-company AI token consumption',
     ],
+    caseStudy: {
+      problem:
+        'Manual resume screening and first-round interviews were slow and inconsistent across a large, multi-lingual candidate pool.',
+      approach: [
+        'Built a real-time AI voice interview engine (ElevenLabs + Azure Speech SDK) with barge-in, so candidates can interrupt mid-sentence like a real conversation',
+        'Built a CV Ranker: bulk resume upload, AI skill extraction, automated shortlisting, Excel export',
+        'Added an HR dashboard for scheduling, automated invites, and AI-generated interview feedback',
+        'Secured access with role-based permissions and a live per-company AI cost dashboard',
+      ],
+      impact: [
+        'Reduced candidate screening time by over 60%',
+        'Supported seamless multi-lingual interviews (English, Hindi, Japanese) across global candidate pools',
+      ],
+    },
   },
   {
     id: 'dc2',
@@ -89,6 +103,18 @@ export const deployments = [
       'Admin panel for training-data management (CRUD) and patent database operations',
       'CI/CD pipeline for automated deployment on Azure Static Web Apps',
     ],
+    caseStudy: {
+      problem:
+        "Motherson's IP team needed fast, secure access to patent search and admin tooling, without building the frontend from scratch.",
+      approach: [
+        'Owned the full frontend architecture — responsive sidebar layout, routing, animated page transitions',
+        'Integrated Okta SSO for secure authentication and route protection',
+        'Used RTK Query for all API interactions, with caching and real-time updates',
+        'Built an admin panel for training-data management (CRUD) and patent database operations',
+        'Set up a CI/CD pipeline for automated deployment on Azure Static Web Apps',
+      ],
+      impact: ['Accelerated patent document retrieval and IP team efficiency'],
+    },
   },
   {
     id: 'dc3',
@@ -106,6 +132,19 @@ export const deployments = [
       'Semantic layer in Snowflake supporting LLM-driven retrieval and Natural Language-to-SQL via Snowflake Cortex AI',
       'Categorized case dashboard for internal managers and analysts',
     ],
+    caseStudy: {
+      problem:
+        'Support emails were triaged manually across inboxes, with no structured incident/case pipeline or SLA visibility.',
+      approach: [
+        'Built an email-processing workflow via Microsoft Graph API that retrieves and classifies incoming customer emails',
+        'Built notification and SLA monitoring agents integrated with Snowflake DB',
+        'Added case assignment, acknowledgement emails, and notification workflows',
+        'Built a Snowflake semantic layer supporting LLM-driven retrieval and Natural Language-to-SQL via Snowflake Cortex AI',
+      ],
+      impact: [
+        'In progress — automating incident/case triage end-to-end, from inbox to dashboard, for internal managers and analysts',
+      ],
+    },
   },
   {
     id: 'dc4',
@@ -123,5 +162,17 @@ export const deployments = [
       'Optimized asset delivery, cutting bandwidth usage 20%',
       'CI/CD pipelines automating deployments and test execution',
     ],
+    caseStudy: {
+      problem:
+        'Needed an SEO-friendly, fast-loading blogging platform with an easy content-authoring experience.',
+      approach: [
+        'Built the platform with Next.js SSR for optimal SEO and fast initial page load',
+        'Built a custom blog editor, boosting content publishing speed 40%',
+        'Used Redux Saga for predictable, reliable data retrieval',
+        'Optimized asset delivery, cutting bandwidth usage 20%',
+        'Automated deployments and test execution with CI/CD pipelines',
+      ],
+      impact: ['40% SEO lift', '30% more user engagement', '25% faster data retrieval'],
+    },
   },
 ];

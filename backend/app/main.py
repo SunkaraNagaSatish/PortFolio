@@ -43,9 +43,10 @@ app.add_middleware(
 
 
 # Include API Routers
-from app.api import chat_router, availability_router
+from app.api import chat_router, availability_router, visits_router
 app.include_router(chat_router, prefix="/api", tags=["Chat"])
 app.include_router(availability_router, prefix="/api", tags=["Availability"])
+app.include_router(visits_router, prefix="/api", tags=["Visits"])
 
 
 @app.get("/health", tags=["Health"])

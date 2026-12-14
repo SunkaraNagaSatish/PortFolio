@@ -3,6 +3,7 @@ export const navLinks = [
   { href: '#genai', label: 'GenAI' },
   { href: '#log', label: 'Deploy Log' },
   { href: '#deployments', label: 'Deployments' },
+  { href: '#activity', label: 'Activity' },
   { href: '#metrics', label: 'Metrics' },
   { href: '#contact', label: 'Contact' },
 ];
